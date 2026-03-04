@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>F1 车队 10 年排名变迁 (2016-2025)</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { background-color: #111; color: white; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .container { width: 90%; max-width: 1000px; background: #1a1a1a; padding: 20px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        h2 { text-align: center; color: #e10600; margin-bottom: 5px; }
+        p { text-align: center; color: #888; font-size: 0.9em; margin-bottom: 20px; }
+        canvas { width: 100% !important; height: 500px !important; }
+        .legend-icons { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-top: 20px; }
+        .team-badge { display: flex; align-items: center; font-size: 12px; opacity: 0.8; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; margin-right: 5px; }
+    </style>
+</head>
+<body>
+
+    <h2>F1 Constructor Rankings Evolution</h2>
+    <p>数据追踪：2016 - 2025（包含车队更名前身）</p>
+
+    <div class="container">
+        <canvas id="f1Chart"></canvas>
+    </div>
+
+    <div class="legend-icons" id="customLegend"></div>
+
+    <script>
+        const ctx = document.getElementById('f1Chart').getContext('2d');
+        
+        // 车队数据与颜色 (对应你图中 2026 的身份)
+        const teamData = {
+            labels: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+            datasets: [
+                { label: 'McLaren', data: [6, 9, 6, 4, 3, 4, 5, 4, 1, 1], borderColor: '#FF8700', backgroundColor: '#FF8700' },
+                { label: 'Red Bull', data: [2, 3, 3, 3, 2, 2, 1, 1, 3, 3], borderColor: '#3671C6', backgroundColor: '#3671C6' },
+                { label: 'Mercedes', data: [1, 1, 1, 1, 1, 1, 3, 2, 4, 2], borderColor: '#27F4D2', backgroundColor: '#27F4D2' },
+                { label: 'Ferrari', data: [3, 2, 2, 2, 6, 3, 2, 3, 2, 4], borderColor: '#E80020', backgroundColor: '#E80020' },
+                { label: 'Aston Martin', data: [4, 4, 7, 7, 4, 7, 7, 5, 5, 7], borderColor: '#229971', backgroundColor: '#229971' },
+                { label: 'Alpine', data: [9, 6, 4, 5, 5, 5, 4, 6, 6, 10], borderColor: '#0093CC', backgroundColor: '#0093CC' },
+                { label: 'Williams', data: [5, 5, 10, 10, 10, 8, 10, 7, 9, 5], borderColor: '#64C4FF', backgroundColor: '#64C4FF' },
+                { label: 'Racing Bulls (RB)', data: [7, 7, 9, 6, 7, 6, 9, 8, 8, 6], borderColor: '#6692FF', backgroundColor: '#6692FF' },
+                { label: 'Haas', data: [8, 8, 5, 9, 9, 10, 8, 10, 7, 8], borderColor: '#B6BABD', backgroundColor: '#B6BABD' },
+                { label: 'Audi (Sauber)', data: [10, 10, 8, 8, 8, 9, 6, 9, 10, 9], borderColor: '#F5190A', backgroundColor: '#F5190A' }
+            ]
+        };
+
+        // 配置图表
+        const config = {
+            type: 'line',
+            data: teamData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        reverse: true, // 排名第一在最上方
+                        min: 1,
+                        max: 10,
+                        ticks: { stepSize: 1, color: '#aaa' },
+                        grid: { color: '#333' },
+                        title: { display: true, text: 'World Rank', color: '#888' }
+                    },
+                    x: {
+                        ticks: { color: '#aaa' },
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: 'white', padding: 20, font: { size: 12 } }
+                    },
+                    tooltip: {
+                        backgroundColor: '#222',
+                        titleColor: '#FF8700',
+                        bodySpacing: 5,
+                        padding: 10,
+                        callbacks: {
+                            label: (context) => ` ${context.dataset.label}: P${context.raw}`
+                        }
+                    }
+                },
+                elements: {
+                    line: { tension: 0.3, borderWidth: 3 }, // 让线条圆滑一点
+                    point: { radius: 4, hoverRadius: 8 }
+                }
+            }
+        };
+
+        // 渲染图表
+        const myChart = new Chart(ctx, config);
+    </script>
+</body>
+</html>
